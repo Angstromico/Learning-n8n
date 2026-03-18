@@ -1,0 +1,104 @@
+{
+  "name": "Test Work",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -288,
+        -16
+      ],
+      "id": "636936a5-5366-4ba7-b0e8-de7601c1299d",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "3f6e56bc-fdd9-4dda-bd30-4c619567498e",
+              "name": "test",
+              "value": "['n8n', 'odoo', 'wordpress']",
+              "type": "array"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        16,
+        0
+      ],
+      "id": "edfaf0d4-ae68-4678-a6bf-8ec33aca9d3a",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "test",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        176,
+        16
+      ],
+      "id": "b0dec415-2bb8-44ad-b7d2-7074410b59f5",
+      "name": "Split Out"
+    },
+    {
+      "parameters": {
+        "path": "a99d8c45-018d-42ca-b5eb-55a372e9c4a4",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        384,
+        16
+      ],
+      "id": "6324f635-4d8c-427d-ad0f-d164751a1d3e",
+      "name": "Webhook",
+      "webhookId": "a99d8c45-018d-42ca-b5eb-55a372e9c4a4"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "74fc74f8-7b0b-460e-8d63-337ce8d7f731",
+  "meta": {
+    "instanceId": "165352a7ead9dcf6042c8bcea709ab0ae1336084f4801dbb9cd18a2569c494c2"
+  },
+  "id": "vKk5O0zmoI06riqm",
+  "tags": []
+}
